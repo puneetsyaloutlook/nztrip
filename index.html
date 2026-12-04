@@ -182,13 +182,16 @@ a { color: #376DA4; }
 var DAYS = [
   {
     tab: "Sat 5 Dec", label: "Day 0", title: "Drive to Sydney and fly to Auckland", date: "Saturday 5 December",
-    lead: "You drive from Canberra to Sydney Airport in the morning and take the evening flight. You land in Auckland just after midnight on Sunday.",
+    lead: "You drive from Canberra to Sydney Airport, with lunch and a fast charge at IKEA Tempe on the way, and take the evening flight. You land in Auckland just after midnight on Sunday.",
     facts: [["Driving", "Canberra to Sydney Airport"], ["Flight", "NZ112, 7:25pm"], ["Stay", "Overnight flight"]],
     stops: [
       { type: "drive", title: "Drive from Canberra to Sydney Airport",
         stats: [["Leave", "By 11:30am"], ["Distance", "About 285 km"], ["Drive time", "About 3 hours 10 minutes"], ["Parking from", "3:00pm"]],
         text: ["Take the Federal Highway to Goulburn, then the Hume Motorway and the M5 to the airport. Sources give 280 to 285 km and about 3 hours without stops, so leaving by 11:30am allows for a break and Saturday traffic. Your parking starts at 3:00pm, and check-in for NZ112 closes at 5:55pm.",
                "Charge the car fully before you leave. The car stays in the car park for 8 nights."] },
+      { type: "meal", title: "Lunch and fast charge at IKEA Tempe",
+        stats: [["Time", "About 2:15pm, an estimate"], ["Where", "634 to 726 Princes Highway, Tempe"], ["Charger", "4 plugs, 150 kW maximum"], ["Price", "A$0.71 per kWh, the off-peak rate shown"], ["Distance", "232 km, as the app shows"]],
+        text: ["Charge to about 80%, which is the quick part of a fast charge, so the car has enough for the 285 km drive home on 13 Dec while it sits at the airport. Have lunch in the IKEA restaurant while it charges.", "The app showed the off-peak rate when I looked at night, so check the price at lunchtime. Check in the Exploren app that the plugs are working before you leave. Parking at the airport starts at 3:00pm, and check-in for NZ112 closes at 5:55pm."] },
       { type: "flight", title: "NZ112 Sydney (Kingsford Smith) to Auckland",
         stats: [["Departs", "Sat 5 Dec, 7:25pm Sydney time"], ["Arrives", "Sun 6 Dec, 12:40am Auckland time"], ["Check-in closes", "5:55pm"], ["Seats", "24A, 24B, 24C"]],
         text: ["Australian passport holders need no visa and no NZeTA. Check each passport's expiry date against your travel dates and the airline's conditions.",
