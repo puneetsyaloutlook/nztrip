@@ -145,6 +145,7 @@ a { color: #376DA4; }
 .bkcost { font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bkrow.sum { border-left: 3px solid #1D6068; }
 .bkrow.sum:last-child { background: #E4F4F4; }
+.ntimg { grid-column: 1 / -1; width: 100%; max-width: 480px; height: auto; border-radius: 6px; margin-top: 4px; }
 .bknote { grid-column: 1 / -1; font-size: 0.88rem; line-height: 1.5; color: #3D3D50; max-width: 70ch; }
 .footer { margin-top: 28px; font-size: 0.85rem; color: #3D3D50; }
 .footer h3 { font-size: 1rem; margin-bottom: 6px; }
@@ -583,15 +584,16 @@ function factsHtml(d) {
 
 var NOTES = [
   { day: "Saturday 5 December", items: [
-    ["7:34pm, Sydney time", "NZ112 was still on the ground, about 9 minutes after the scheduled 7:25pm departure. The seat screen showed no flight time yet."]
+    ["7:34pm, Sydney time", "NZ112 was still on the ground, about 9 minutes after the scheduled 7:25pm departure. The seat screen showed no flight time yet.", "img/nz112-screen.jpg", "The seat screen on NZ112, showing the aircraft on the ground with zero speed"]
   ] },
   { day: "Sunday 6 December", items: [
     ["Overnight, Auckland", "Waited at Auckland Airport between NZ112 and NZ611. The plan was to stay in the international terminal until about 4:45am, then walk to the domestic terminal, which opens at 5:00am."],
     ["By 11:23am", "Early check-in at the Novotel Queenstown Lakeside was done. Your booking did not include a lake view, but the hotel upgraded you to a lake view room. You think the lake view rooms are worth it."],
     ["Until about 2:00pm", "Napped after the early check-in, then bought a sandwich at the local convenience store."],
     ["Afternoon", "Went to Kiwi Birdlife Park, but the entry price was too high, so you did not go in. Walking around the outside was still nice, and you saw some local birds."],
-    ["Afternoon", "Tried both feijoa drinks, the Fresh Up Big Fizz and Pete\'s Natural Feijoa Lemonade. The Pete\'s Natural was the better one."],
-    ["By about 5:10pm", "Went up the Skyline gondola, which cost NZ$69 per adult, and was back at the hotel. The last ride down is 10:00pm."]
+    ["Afternoon", "Tried both feijoa drinks, the Fresh Up Big Fizz and Pete\'s Natural Feijoa Lemonade. The Pete\'s Natural was the better one.", "img/drinks-shelf.jpg", "The convenience store shelf of New Zealand fruit drinks, including the feijoa drinks"],
+    ["By about 5:10pm", "Went up the Skyline gondola, which cost NZ$69 per adult, and was back at the hotel. The last ride down is 10:00pm."],
+    ["About 5:15pm", "The lake front from the hotel side, with the gardens, the lake and the mountains.", "img/lake-front.jpg", "Trees and lawn beside Lake Wakatipu in Queenstown, with mountains across the water"]
   ] }
 ];
 
@@ -600,7 +602,7 @@ function notesHtml() {
   NOTES.forEach(function (d) {
     h += '<h3>' + d.day + '</h3>';
     d.items.forEach(function (it) {
-      h += '<div class="bkrow done"><div class="bkmain"><span class="bkname">' + it[0] + '</span></div><p class="bknote">' + it[1] + '</p></div>';
+      h += '<div class="bkrow done"><div class="bkmain"><span class="bkname">' + it[0] + '</span></div><p class="bknote">' + it[1] + '</p>' + (it[2] ? '<img class="ntimg" src="' + it[2] + '" alt="' + it[3] + '" loading="lazy">' : '') + '</div>';
     });
   });
   return h + '</div>';
