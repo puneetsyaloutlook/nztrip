@@ -378,6 +378,10 @@ var DAYS = [
   {
     tab: "Bookings", label: "Trip", title: "Bookings and costs", date: "What is booked, what it costs and the day it is for",
     custom: true
+  },
+  {
+    tab: "Notes", label: "Log", title: "Trip notes", date: "What happened each day, and what changed from the plan",
+    custom: "notes"
   }
 ];
 
@@ -577,7 +581,32 @@ function factsHtml(d) {
   return h + '</dl>';
 }
 
+var NOTES = [
+  { day: "Saturday 5 December", items: [
+    ["7:34pm, Sydney time", "NZ112 was still on the ground, about 9 minutes after the scheduled 7:25pm departure. The seat screen showed no flight time yet."]
+  ] },
+  { day: "Sunday 6 December", items: [
+    ["Overnight, Auckland", "Waited at Auckland Airport between NZ112 and NZ611. The plan was to stay in the international terminal until about 4:45am, then walk to the domestic terminal, which opens at 5:00am."],
+    ["By 11:23am", "Early check-in at the Novotel Queenstown Lakeside was done."],
+    ["Until about 2:30pm", "Napped, then planned to explore in the afternoon."]
+  ] }
+];
+
+function notesHtml() {
+  var h = '<div class="bk">';
+  NOTES.forEach(function (d) {
+    h += '<h3>' + d.day + '</h3>';
+    d.items.forEach(function (it) {
+      h += '<div class="bkrow done"><div class="bkmain"><span class="bkname">' + it[0] + '</span></div><p class="bknote">' + it[1] + '</p></div>';
+    });
+  });
+  return h + '</div>';
+}
+
 function panelHtml(d, idx) {
+  if (d.custom === 'notes') {
+    return '<div class="ph"><h2>' + d.label + ': ' + d.title + '</h2><p class="date">' + d.date + '</p></div>' + notesHtml();
+  }
   if (d.custom) {
     return '<div class="ph"><h2>' + d.label + ': ' + d.title + '</h2><p class="date">' + d.date + '</p></div>' + BOOKINGS;
   }
